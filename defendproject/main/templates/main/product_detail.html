@@ -1,0 +1,172 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ product.title }} - DARKNET ACADEMY{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div style="margin-bottom: 3rem;">
+        <a href="{% url 'archive' %}" class="btn-secondary">
+            <span><i class="fas fa-arrow-left"></i> НАЗАД К АРХИВУ</span>
+        </a>
+    </div>
+    
+    <div class="product-detail-container">
+        <div style="display: grid; grid-template-columns: 300px 1fr; gap: 3rem; margin-bottom: 3rem;">
+            <div>
+                <div class="product-icon" style="width: 300px; height: 300px; font-size: 5rem;">
+                    <i class="fas fa-book"></i>
+                </div>
+            </div>
+            
+            <div>
+                <h1 class="section-title" style="font-size: 2.5rem; margin-bottom: 1rem;">{{ product.title }}</h1>
+                
+                <div class="product-category" style="margin-bottom: 2rem;">
+                    {{ product.category }}
+                </div>
+                
+                <div style="margin-bottom: 2rem;">
+                    <div class="product-price" style="font-size: 3rem;">{{ product.price }}</div>
+                    <div style="color: var(--text-muted); font-size: 0.9rem;">
+                        Бессрочный доступ | Обновления включены
+                    </div>
+                </div>
+                
+                <div class="product-actions" style="margin-bottom: 3rem;">
+                    <button class="btn" onclick="addToCart({{ product.id }})" style="padding: 1rem 3rem;">
+                        <span><i class="fas fa-shopping-cart"></i> ПРИОБРЕСТИ СЕЙЧАС</span>
+                    </button>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
+                    <div style="background: rgba(0, 34, 0, 0.5); padding: 1rem; text-align: center;">
+                        <div style="color: var(--toxic-green); font-weight: bold; margin-bottom: 0.5rem;">Уровень</div>
+                        <div style="color: var(--text-primary);">{{ product.level }}</div>
+                    </div>
+                    <div style="background: rgba(0, 34, 0, 0.5); padding: 1rem; text-align: center;">
+                        <div style="color: var(--toxic-green); font-weight: bold; margin-bottom: 0.5rem;">Объем</div>
+                        <div style="color: var(--text-primary);">{{ product.pages }} страниц</div>
+                    </div>
+                    <div style="background: rgba(0, 34, 0, 0.5); padding: 1rem; text-align: center;">
+                        <div style="color: var(--toxic-green); font-weight: bold; margin-bottom: 0.5rem;">Формат</div>
+                        <div style="color: var(--text-primary);">{{ product.format }}</div>
+                    </div>
+                    <div style="background: rgba(0, 34, 0, 0.5); padding: 1rem; text-align: center;">
+                        <div style="color: var(--toxic-green); font-weight: bold; margin-bottom: 0.5rem;">Доступ</div>
+                        <div style="color: var(--text-primary);">Бессрочный</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div style="background: rgba(0, 17, 0, 0.7); padding: 2rem; border: 1px solid var(--cyber-green); margin-bottom: 3rem;">
+            <h2 style="color: var(--hacker-green); margin-bottom: 1.5rem;">ОПИСАНИЕ КУРСА</h2>
+            <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 1.5rem;">
+                {{ product.description }}
+            </p>
+            <p style="color: var(--text-secondary); line-height: 1.8;">
+                Все материалы курса регулярно обновляются в соответствии с последними изменениями в области кибербезопасности. 
+                После покупки вы получаете пожизненный доступ ко всем будущим обновлениям.
+            </p>
+        </div>
+        
+        <div style="margin-bottom: 3rem;">
+            <h2 style="color: var(--hacker-green); margin-bottom: 1.5rem;">СОДЕРЖАНИЕ КУРСА</h2>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+                {% for module in product.modules %}
+                <div style="background: rgba(0, 34, 0, 0.5); padding: 1.5rem; border: 1px solid var(--border-hack);">
+                    <h3 style="color: var(--toxic-green); margin-bottom: 1rem;">
+                        <i class="fas fa-folder"></i> {{ module.title }}
+                    </h3>
+                    <ul style="color: var(--text-secondary); padding-left: 1.5rem;">
+                        {% for item in module.items %}
+                        <li style="margin-bottom: 0.5rem;">{{ item }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        
+        <div style="background: rgba(0, 34, 0, 0.5); padding: 2rem; border: 1px solid var(--cyber-green);">
+            <h2 style="color: var(--hacker-green); margin-bottom: 1.5rem;">ЧТО ВЫ ПОЛУЧИТЕ</h2>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+                <div style="display: flex; align-items: flex-start; gap: 1rem;">
+                    <i class="fas fa-file-pdf" style="color: var(--toxic-green); font-size: 1.5rem;"></i>
+                    <div>
+                        <h4 style="color: var(--text-primary); margin-bottom: 0.5rem;">PDF материалы</h4>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">Полные текстовые материалы в PDF формате</p>
+                    </div>
+                </div>
+                
+                <div style="display: flex; align-items: flex-start; gap: 1rem;">
+                    <i class="fas fa-video" style="color: var(--toxic-green); font-size: 1.5rem;"></i>
+                    <div>
+                        <h4 style="color: var(--text-primary); margin-bottom: 0.5rem;">Видеоуроки</h4>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">Практические видео с демонстрациями</p>
+                    </div>
+                </div>
+                
+                <div style="display: flex; align-items: flex-start; gap: 1rem;">
+                    <i class="fas fa-code" style="color: var(--toxic-green); font-size: 1.5rem;"></i>
+                    <div>
+                        <h4 style="color: var(--text-primary); margin-bottom: 0.5rem;">Исходный код</h4>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">Рабочие скрипты и инструменты</p>
+                    </div>
+                </div>
+                
+                <div style="display: flex; align-items: flex-start; gap: 1rem;">
+                    <i class="fas fa-comments" style="color: var(--toxic-green); font-size: 1.5rem;"></i>
+                    <div>
+                        <h4 style="color: var(--text-primary); margin-bottom: 0.5rem;">Поддержка</h4>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">Доступ к закрытому чату с автором</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+function addToCart(productId) {
+    const button = event.target.closest('.btn');
+    if (!button) return;
+    
+    const originalText = button.innerHTML;
+    
+    button.innerHTML = '<span><i class="fas fa-spinner fa-spin"></i> ОБРАБОТКА...</span>';
+    button.disabled = true;
+    
+    setTimeout(() => {
+        button.innerHTML = '<span><i class="fas fa-check"></i> УСПЕШНО КУПЛЕНО</span>';
+        button.style.background = 'linear-gradient(45deg, var(--cyber-green), var(--hacker-green))';
+        button.disabled = true;
+
+        showSystemMessage('Курс успешно приобретен. Доступ открыт.');
+
+        setTimeout(() => {
+            button.innerHTML = originalText;
+            button.disabled = false;
+            button.style.background = '';
+        }, 3000);
+    }, 2000);
+}
+
+function showSystemMessage(text) {
+    const message = document.createElement('div');
+    message.className = 'system-message';
+    message.innerHTML = `<i class="fas fa-terminal"></i> ${text}`;
+
+    document.body.appendChild(message);
+
+    setTimeout(() => {
+        message.style.opacity = '0';
+        setTimeout(() => {
+            message.remove();
+        }, 300);
+    }, 5000);
+}
+</script>
+{% endblock %}

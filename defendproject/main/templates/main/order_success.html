@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block title %}Заказ оформлен - DARKNET ACADEMY{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div style="max-width: 600px; margin: 0 auto; text-align: center;">
+        <div style="background: rgba(0, 17, 0, 0.7); border: 1px solid var(--cyber-green); padding: 3rem;">
+            <div style="font-size: 5rem; color: var(--hacker-green); margin-bottom: 2rem;">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            
+            <h1 style="color: var(--hacker-green); margin-bottom: 1rem;">ЗАКАЗ ОФОРМЛЕН</h1>
+            
+            <div class="terminal-line" style="margin-bottom: 2rem;">
+                > TRANSACTION_COMPLETE --success
+            </div>
+            
+            <div style="background: rgba(0, 34, 0, 0.5); padding: 1.5rem; margin-bottom: 2rem;">
+                <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+                    Номер заказа: <span style="color: var(--hacker-green); font-weight: bold;">#{{ order.id }}</span>
+                </p>
+                <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+                    Сумма: <span style="color: var(--hacker-green); font-weight: bold;">{{ order.total_amount }} ₽</span>
+                </p>
+                <p style="color: var(--text-secondary);">
+                    Способ оплаты: <span style="color: var(--hacker-green); font-weight: bold;">
+                        {% if order.payment_method == 'CARD' %}
+                            Банковская карта
+                        {% elif order.payment_method == 'CRYPTO' %}
+                            Криптовалюта
+                        {% elif order.payment_method == 'QIWI' %}
+                            Qiwi
+                        {% elif order.payment_method == 'YUMONEY' %}
+                            ЮMoney
+                        {% endif %}
+                    </span>
+                </p>
+                {% if order.transaction_id %}
+                <p style="color: var(--text-secondary); margin-top: 1rem;">
+                    ID транзакции: <span style="color: var(--hacker-green);">{{ order.transaction_id }}</span>
+                </p>
+                {% endif %}
+            </div>
+            
+            <p style="color: var(--text-secondary); margin-bottom: 2rem;">
+                В ближайшее время вы получите доступ к материалам курсов в своем профиле.
+            </p>
+            
+            <div style="display: flex; gap: 1rem; justify-content: center;">
+                <a href="{% url 'profile' %}" class="btn">
+                    <span><i class="fas fa-user"></i> ПЕРЕЙТИ В ПРОФИЛЬ</span>
+                </a>
+                <a href="{% url 'archive' %}" class="btn-secondary">
+                    <span><i class="fas fa-book"></i> В АРХИВ</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

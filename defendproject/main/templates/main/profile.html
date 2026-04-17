@@ -1,0 +1,360 @@
+{% extends 'base.html' %}
+
+{% block title %}Профиль - {{ user.username }}{% endblock %}
+
+{% block content %}
+<section class="section">
+    <h1 class="section-title">ПРОФИЛЬ СИСТЕМЫ</h1>
+    
+    <div style="display: grid; grid-template-columns: 300px 1fr; gap: 3rem;">
+        <div>
+            <div style="background: rgba(0, 17, 0, 0.7); padding: 2rem; border: 1px solid var(--cyber-green); margin-bottom: 2rem;">
+                <div style="text-align: center; margin-bottom: 1.5rem;">
+                    <div style="width: 100px; height: 100px; background: rgba(0, 255, 0, 0.1); border: 2px solid var(--cyber-green);
+                                display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 2.5rem;">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h3 style="color: var(--hacker-green);">{{ user.username|upper }}</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Пользователь системы</p>
+                </div>
+
+                <div style="border-top: 1px solid var(--border-hack); padding-top: 1rem;">
+                    <div style="margin-bottom: 1rem;">
+                        <span style="color: var(--text-muted); display: block; font-size: 0.9rem;">Уровень доступа</span>
+                        <span style="color: var(--toxic-green); font-weight: bold;">STANDARD</span>
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <span style="color: var(--text-muted); display: block; font-size: 0.9rem;">Дата регистрации</span>
+                        <span style="color: var(--text-secondary);">{{ user.date_joined|date:"d.m.Y" }}</span>
+                    </div>
+                    <div>
+                        <span style="color: var(--text-muted); display: block; font-size: 0.9rem;">Последний вход</span>
+                        <span style="color: var(--text-secondary);">Сегодня, 14:30</span>
+                    </div>
+                </div>
+            </div>
+
+            <div style="background: rgba(0, 17, 0, 0.7); padding: 1.5rem; border: 1px solid var(--cyber-green);">
+                <h3 style="color: var(--hacker-green); margin-bottom: 1rem; font-size: 1.1rem;">
+                    БЫСТРЫЕ ДЕЙСТВИЯ
+                </h3>
+                <div class="footer-links">
+                    <a href="#security"><i class="fas fa-shield-alt"></i> Безопасность</a>
+                    <a href="#purchases"><i class="fas fa-shopping-cart"></i> Покупки</a>
+                    <a href="#settings"><i class="fas fa-sliders-h"></i> Настройки</a>
+                    <a href="{% url 'logout_view' %}" style="color: var(--warning-red);">
+                        <i class="fas fa-sign-out-alt"></i> Выйти из системы
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div>
+
+            <div class="access-tabs" style="margin-bottom: 2rem;">
+                <button class="access-tab active" onclick="showProfileTab('overview')">ОБЗОР</button>
+                <button class="access-tab" onclick="showProfileTab('security')">БЕЗОПАСНОСТЬ</button>
+                <button class="access-tab" onclick="showProfileTab('purchases')">ПОКУПКИ</button>
+                <button class="access-tab" onclick="showProfileTab('settings')">НАСТРОЙКИ</button>
+            </div>
+
+            <div id="overview" class="access-form">
+                <div class="terminal-line" style="margin-bottom: 2rem;">
+                    USER_PROFILE --status
+                </div>
+
+                <div style="margin-bottom: 3rem;">
+                    <h3 style="color: var(--hacker-green); margin-bottom: 1rem;">СТАТИСТИКА АКТИВНОСТИ</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem;">
+                        <div style="background: rgba(0, 34, 0, 0.5); padding: 1rem; text-align: center;">
+                            <div style="font-size: 2rem; color: var(--toxic-green); font-weight: bold;">3</div>
+                            <div style="color: var(--text-muted); font-size: 0.9rem;">Купленных курса</div>
+                        </div>
+                        <div style="background: rgba(0, 34, 0, 0.5); padding: 1rem; text-align: center;">
+                            <div style="font-size: 2rem; color: var(--toxic-green); font-weight: bold;">15</div>
+                            <div style="color: var(--text-muted); font-size: 0.9rem;">Дней в системе</div>
+                        </div>
+                        <div style="background: rgba(0, 34, 0, 0.5); padding: 1rem; text-align: center;">
+                            <div style="font-size: 2rem; color: var(--toxic-green); font-weight: bold;">87</div>
+                            <div style="color: var(--text-muted); font-size: 0.9rem;">Прогресс обучения</div>
+                        </div>
+                        <div style="background: rgba(0, 34, 0, 0.5); padding: 1rem; text-align: center;">
+                            <div style="font-size: 2rem; color: var(--toxic-green); font-weight: bold;">2</div>
+                            <div style="color: var(--text-muted); font-size: 0.9rem;">Активные сессии</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 3rem;">
+                    <h3 style="color: var(--hacker-green); margin-bottom: 1rem;">ПОСЛЕДНИЕ АКТИВНОСТИ</h3>
+                    <div style="background: rgba(0, 34, 0, 0.3); padding: 1rem; border-left: 3px solid var(--cyber-green); margin-bottom: 1rem;">
+                        <div style="color: var(--text-primary); margin-bottom: 0.5rem;">
+                            Начато изучение "Криптография для хакеров"
+                        </div>
+                        <div style="color: var(--text-muted); font-size: 0.9rem;">Сегодня, 14:25</div>
+                    </div>
+                    <div style="background: rgba(0, 34, 0, 0.3); padding: 1rem; border-left: 3px solid var(--cyber-green); margin-bottom: 1rem;">
+                        <div style="color: var(--text-primary); margin-bottom: 0.5rem;">
+                            Приобретен курс "OSINT Разведка"
+                        </div>
+                        <div style="color: var(--text-muted); font-size: 0.9rem;">Вчера, 18:42</div>
+                    </div>
+                    <div style="background: rgba(0, 34, 0, 0.3); padding: 1rem; border-left: 3px solid var(--cyber-green);">
+                        <div style="color: var(--text-primary); margin-bottom: 0.5rem;">
+                            Смена пароля учетной записи
+                        </div>
+                        <div style="color: var(--text-muted); font-size: 0.9rem;">3 дня назад</div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 style="color: var(--hacker-green); margin-bottom: 1rem;">РЕКОМЕНДАЦИИ СИСТЕМЫ</h3>
+                    <div style="background: rgba(0, 34, 0, 0.5); padding: 1.5rem; border: 1px solid var(--border-hack);">
+                        <div style="margin-bottom: 1rem;">
+                            <h4 style="color: var(--text-primary); margin-bottom: 0.5rem;">Включите двухфакторную аутентификацию</h4>
+                            <p style="color: var(--text-secondary); font-size: 0.9rem;">
+                                Повысьте безопасность вашего аккаунта
+                            </p>
+                        </div>
+                        <div style="margin-bottom: 1rem;">
+                            <h4 style="color: var(--text-primary); margin-bottom: 0.5rem;">Продолжите изучение купленных курсов</h4>
+                            <p style="color: var(--text-secondary); font-size: 0.9rem;">
+                                У вас есть незавершенные материалы
+                            </p>
+                        </div>
+                        <div>
+                            <h4 style="color: var(--text-primary); margin-bottom: 0.5rem;">Обновите уровень доступа</h4>
+                            <p style="color: var(--text-secondary); font-size: 0.9rem;">
+                                Premium доступ откроет эксклюзивные материалы
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                </div>
+
+                <div style="margin-top: 2rem;">
+                    <button class="btn-secondary" onclick="exportProfileData()" style="width: 100%;">
+                        <span><i class="fas fa-download"></i> ЭКСПОРТ ДАННЫХ ПРОФИЛЯ</span>
+                    </button>
+                </div>
+            </div>
+
+            <div id="security" class="access-form" style="display: none;">
+                <div class="terminal-line" style="margin-bottom: 2rem;">
+                    SECURITY_SETTINGS --edit
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">ТЕКУЩИЙ ПАРОЛЬ</label>
+                    <input type="password" class="form-control" placeholder="Введите текущий пароль">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">НОВЫЙ ПАРОЛЬ</label>
+                    <input type="password" class="form-control" placeholder="Введите новый пароль">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">ПОДТВЕРДИТЕ НОВЫЙ ПАРОЛЬ</label>
+                    <input type="password" class="form-control" placeholder="Повторите новый пароль">
+                </div>
+
+                <div style="margin: 2rem 0; padding: 1.5rem; background: rgba(0, 34, 0, 0.3); border: 1px solid var(--border-hack);">
+                    <h3 style="color: var(--hacker-green); margin-bottom: 1rem;">
+                        ДВУХФАКТОРНАЯ АУТЕНТИФИКАЦИЯ
+                    </h3>
+                    <div style="display: flex; align-items: center; justify-content: space-between;">
+                        <div>
+                            <div style="color: var(--text-primary); margin-bottom: 0.5rem;">Статус: <span style="color: var(--warning-red);">ОТКЛЮЧЕНА</span></div>
+                            <div style="color: var(--text-secondary); font-size: 0.9rem;">
+                                Используйте приложение Authenticator для генерации кодов
+                            </div>
+                        </div>
+                        <button class="btn">
+                            <span><i class="fas fa-qrcode"></i> ВКЛЮЧИТЬ 2FA</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div style="margin-top: 2rem;">
+                    <button class="btn" style="width: 100%;">
+                        <span><i class="fas fa-save"></i> СОХРАНИТЬ ИЗМЕНЕНИЯ</span>
+                    </button>
+                </div>
+
+                <div style="margin-top: 2rem; padding: 1.5rem; background: rgba(255, 0, 51, 0.1); border: 1px solid var(--warning-red);">
+                    <h3 style="color: var(--warning-red); margin-bottom: 1rem;">
+                        ОПАСНЫЕ ДЕЙСТВИЯ
+                    </h3>
+                    <div>
+                        <button class="btn-secondary" style="width: 100%; margin-bottom: 0.5rem;">
+                            <span><i class="fas fa-sign-out-alt"></i> ЗАВЕРШИТЬ ВСЕ СЕССИИ</span>
+                        </button>
+                        <button class="btn-secondary" style="width: 100%;">
+                            <span><i class="fas fa-trash-alt"></i> УДАЛИТЬ АККАУНТ</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="purchases" class="access-form" style="display: none;">
+                <div class="terminal-line" style="margin-bottom: 2rem;">
+                    PURCHASE_HISTORY --list
+                </div>
+
+                <div style="margin-bottom: 2rem;">
+                    <h3 style="color: var(--hacker-green); margin-bottom: 1rem;">АКТИВНЫЕ ПОДПИСКИ И КУРСЫ</h3>
+
+                    <div style="background: rgba(0, 34, 0, 0.5); padding: 1.5rem; border: 1px solid var(--border-hack); margin-bottom: 1rem;">
+                        <div style="display: flex; align-items: center; justify-content: space-between;">
+                            <div>
+                                <h4 style="color: var(--text-primary); margin-bottom: 0.5rem;">Криптография для хакеров</h4>
+                                <div style="color: var(--text-muted); font-size: 0.9rem;">
+                                    Куплен: 15.12.2023 | Срок доступа: Бессрочно
+                                </div>
+                            </div>
+                            <button class="btn-secondary">
+                                <span><i class="fas fa-external-link-alt"></i> ПРОДОЛЖИТЬ</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div style="background: rgba(0, 34, 0, 0.5); padding: 1.5rem; border: 1px solid var(--border-hack); margin-bottom: 1rem;">
+                        <div style="display: flex; align-items: center; justify-content: space-between;">
+                            <div>
+                                <h4 style="color: var(--text-primary); margin-bottom: 0.5rem;">OSINT Разведка</h4>
+                                <div style="color: var(--text-muted); font-size: 0.9rem;">
+                                    Куплен: 14.12.2023 | Срок доступа: Бессрочно
+                                </div>
+                            </div>
+                            <button class="btn-secondary">
+                                <span><i class="fas fa-external-link-alt"></i> ПРОДОЛЖИТЬ</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 style="color: var(--hacker-green); margin-bottom: 1rem;">ИСТОРИЯ ТРАНЗАКЦИЙ</h3>
+
+                    <div style="overflow-x: auto;">
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <thead>
+                                <tr style="border-bottom: 1px solid var(--border-hack);">
+                                    <th style="padding: 1rem; text-align: left; color: var(--text-muted);">Дата</th>
+                                    <th style="padding: 1rem; text-align: left; color: var(--text-muted);">Описание</th>
+                                    <th style="padding: 1rem; text-align: left; color: var(--text-muted);">Сумма</th>
+                                    <th style="padding: 1rem; text-align: left; color: var(--text-muted);">Статус</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="border-bottom: 1px solid rgba(0, 255, 0, 0.1);">
+                                    <td style="padding: 1rem; color: var(--text-secondary);">15.12.2023</td>
+                                    <td style="padding: 1rem; color: var(--text-primary);">Криптография для хакеров</td>
+                                    <td style="padding: 1rem; color: var(--toxic-green);">2,499 ₽</td>
+                                    <td style="padding: 1rem;"><span style="color: var(--hacker-green);">ОПЛАЧЕНО</span></td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid rgba(0, 255, 0, 0.1);">
+                                    <td style="padding: 1rem; color: var(--text-secondary);">14.12.2023</td>
+                                    <td style="padding: 1rem; color: var(--text-primary);">OSINT Разведка</td>
+                                    <td style="padding: 1rem; color: var(--toxic-green);">2,199 ₽</td>
+                                    <td style="padding: 1rem;"><span style="color: var(--hacker-green);">ОПЛАЧЕНО</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="settings" class="access-form" style="display: none;">
+                <div class="terminal-line" style="margin-bottom: 2rem;">
+                    USER_PREFERENCES --edit
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">ЯЗЫК ИНТЕРФЕЙСА</label>
+                    <select class="form-control">
+                        <option value="ru" selected>Русский</option>
+                        <option value="en">English</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">ТЕМА</label>
+                    <select class="form-control">
+                        <option value="dark" selected>Темная (Рекомендуется)</option>
+                        <option value="matrix">Матрица</option>
+                        <option value="terminal">Терминал</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">УВЕДОМЛЕНИЯ</label>
+                    <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            <input type="checkbox" id="notif1" checked>
+                            <label for="notif1" style="color: var(--text-secondary);">Новые материалы</label>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            <input type="checkbox" id="notif2" checked>
+                            <label for="notif2" style="color: var(--text-secondary);">Обновления курсов</label>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            <input type="checkbox" id="notif3">
+                            <label for="notif3" style="color: var(--text-secondary);">Рекомендации системы</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 2rem;">
+                    <button class="btn" style="width: 100%;">
+                        <span><i class="fas fa-save"></i> СОХРАНИТЬ НАСТРОЙКИ</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+function showProfileTab(tabId) {
+    const tabs = ['overview', 'security', 'purchases', 'settings'];
+
+    tabs.forEach(tab => {
+        const element = document.getElementById(tab);
+        if (element) {
+            element.style.display = tab === tabId ? 'block' : 'none';
+        }
+    });
+
+    document.querySelectorAll('.access-tabs .access-tab').forEach(tab => {
+        tab.classList.remove('active');
+    });
+
+    event.target.classList.add('active');
+}
+
+function exportProfileData() {
+    const data = {
+        username: '{{ user.username }}',
+        joinDate: '{{ user.date_joined|date:"Y-m-d" }}',
+        purchases: 3,
+        progress: 87
+    };
+
+    const dataStr = JSON.stringify(data, null, 2);
+    const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+
+    const exportFileDefaultName = 'darknet_academy_profile.json';
+
+    const linkElement = document.createElement('a');
+    linkElement.setAttribute('href', dataUri);
+    linkElement.setAttribute('download', exportFileDefaultName);
+    linkElement.click();
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    showProfileTab('overview');
+});
+</script>
+{% endblock %}

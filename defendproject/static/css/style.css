@@ -1,0 +1,894 @@
+/* === DARKNET ACADEMY - Глубокий темно-зеленый стиль === */
+:root {
+    /* Зеленая цветовая гамма */
+    --void-black: #000000;
+    --deep-abyss: #001100;
+    --dark-moss: #002200;
+    --hacker-green: #00ff00;
+    --matrix-green: #00cc00;
+    --toxic-green: #33ff33;
+    --cyber-green: #00aa00;
+    --neon-green: #88ff88;
+    --acid-green: #aaff00;
+    --warning-red: #ff0033;
+    --system-blue: #0088ff;
+    --terminal-yellow: #ffff00;
+
+    /* Текст */
+    --text-primary: #e0ffe0;
+    --text-secondary: #aaffaa;
+    --text-muted: #88aa88;
+    --text-terminal: #00ff00;
+
+    /* Эффекты */
+    --glow-green: rgba(0, 255, 0, 0.3);
+    --glow-dark: rgba(0, 255, 0, 0.1);
+    --border-hack: #005500;
+    --scan-line: rgba(0, 255, 0, 0.15);
+    --selection-green: rgba(0, 255, 0, 0.2);
+}
+
+/* === БАЗОВЫЕ СТИЛИ === */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=JetBrains+Mono:wght@300;400;700&family=Orbitron:wght@400;700;900&display=swap');
+
+html {
+    scroll-behavior: smooth;
+    height: 100%;
+}
+
+body {
+    font-family: 'JetBrains Mono', 'Share Tech Mono', monospace;
+    background: var(--void-black);
+    color: var(--text-primary);
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+    cursor: default;
+    line-height: 1.6;
+}
+
+/* Глубокий фоновый градиент */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background:
+        radial-gradient(circle at 10% 20%, var(--deep-abyss) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, var(--dark-moss) 0%, transparent 40%),
+        linear-gradient(45deg, var(--void-black) 0%, var(--deep-abyss) 50%, var(--void-black) 100%);
+    background-size: 400% 400%;
+    animation: bgShift 30s infinite alternate;
+    z-index: -3;
+}
+
+@keyframes bgShift {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 100% 50%; }
+}
+
+/* Сетка кода в фоне */
+.code-grid {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+        linear-gradient(90deg, rgba(0, 255, 0, 0.03) 1px, transparent 1px),
+        linear-gradient(0deg, rgba(0, 255, 0, 0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: -2;
+    opacity: 0.3;
+}
+
+/* Эффект сканирующей линии */
+.scan-line {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg,
+        transparent,
+        var(--hacker-green),
+        var(--toxic-green),
+        var(--hacker-green),
+        transparent);
+    box-shadow: 0 0 20px var(--hacker-green);
+    z-index: 9998;
+    pointer-events: none;
+    animation: scan 3s linear infinite;
+}
+
+@keyframes scan {
+    0% { top: 0%; }
+    100% { top: 100%; }
+}
+
+/* Выделение текста */
+::selection {
+    background: var(--selection-green);
+    color: var(--hacker-green);
+}
+
+/* Скроллбар */
+::-webkit-scrollbar {
+    width: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--deep-abyss);
+    border-left: 1px solid var(--border-hack);
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(0deg, var(--cyber-green), var(--hacker-green));
+    border: 2px solid var(--deep-abyss);
+    border-radius: 0;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(0deg, var(--toxic-green), var(--acid-green));
+    box-shadow: 0 0 10px var(--hacker-green) inset;
+}
+
+/* === ХЕДЕР === */
+.header {
+    background: rgba(0, 17, 0, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--cyber-green);
+    padding: 1.5rem 0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    box-shadow: 0 0 50px var(--glow-dark);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Логотип */
+.logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--hacker-green);
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    position: relative;
+    padding-right: 10px;
+}
+
+.logo::after {
+    content: '█';
+    position: absolute;
+    right: 0;
+    color: var(--hacker-green);
+    animation: cursorBlink 1s infinite;
+}
+
+@keyframes cursorBlink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+}
+
+/* Навигация */
+.nav-links {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+}
+
+.nav-link {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 0.5rem 1rem;
+    position: relative;
+    transition: all 0.3s;
+}
+
+.nav-link::before {
+    content: '[';
+    position: absolute;
+    left: 0;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.nav-link::after {
+    content: ']';
+    position: absolute;
+    right: 0;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.nav-link:hover {
+    color: var(--hacker-green);
+}
+
+.nav-link:hover::before,
+.nav-link:hover::after {
+    opacity: 1;
+}
+
+.nav-link.active {
+    color: var(--hacker-green);
+    background: rgba(0, 255, 0, 0.1);
+    border: 1px solid var(--cyber-green);
+}
+
+.nav-link.active::before,
+.nav-link.active::after {
+    opacity: 1;
+}
+
+/* Кнопки */
+.btn {
+    display: inline-block;
+    background: linear-gradient(45deg, var(--cyber-green), var(--hacker-green));
+    color: var(--void-black);
+    padding: 0.8rem 2rem;
+    text-decoration: none;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+    clip-path: polygon(
+        0 0,
+        calc(100% - 10px) 0,
+        100% 10px,
+        100% 100%,
+        10px 100%,
+        0 calc(100% - 10px)
+    );
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    right: 2px;
+    bottom: 2px;
+    background: var(--void-black);
+    clip-path: polygon(
+        0 0,
+        calc(100% - 10px) 0,
+        100% 10px,
+        100% 100%,
+        10px 100%,
+        0 calc(100% - 10px)
+    );
+    z-index: 1;
+    transition: all 0.3s;
+}
+
+.btn span {
+    position: relative;
+    z-index: 2;
+    color: var(--hacker-green);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px var(--glow-green);
+}
+
+.btn:hover::before {
+    background: rgba(0, 255, 0, 0.1);
+}
+
+.btn-secondary {
+    background: transparent;
+    border: 1px solid var(--cyber-green);
+    color: var(--hacker-green);
+}
+
+.btn-secondary::before {
+    display: none;
+}
+
+.btn-secondary span {
+    color: var(--hacker-green);
+}
+
+/* === ОСНОВНОЙ КОНТЕНТ === */
+.main-content {
+    padding-top: 120px;
+    position: relative;
+}
+
+/* Секции */
+.section {
+    margin-bottom: 6rem;
+    position: relative;
+}
+
+.section::before {
+    content: '>';
+    color: var(--hacker-green);
+    position: absolute;
+    left: -2rem;
+    top: 0;
+    font-size: 1.5rem;
+}
+
+.section-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2.5rem;
+    color: var(--hacker-green);
+    margin-bottom: 3rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    position: relative;
+    padding-bottom: 1rem;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--hacker-green), transparent);
+}
+
+/* === ТЕРМИНАЛ (Главная страница) === */
+.terminal-section {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.terminal-container {
+    width: 100%;
+    background: rgba(0, 17, 0, 0.7);
+    border: 1px solid var(--cyber-green);
+    padding: 3rem;
+    position: relative;
+    box-shadow:
+        0 0 50px var(--glow-dark),
+        inset 0 0 50px var(--glow-dark);
+}
+
+.terminal-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--cyber-green);
+}
+
+.terminal-prompt {
+    color: var(--hacker-green);
+    font-weight: bold;
+}
+
+.terminal-command {
+    color: var(--text-primary);
+    animation: typing 3s steps(40, end);
+}
+
+@keyframes typing {
+    from { width: 0; }
+    to { width: 100%; }
+}
+
+.terminal-output {
+    margin-top: 2rem;
+}
+
+.terminal-line {
+    margin-bottom: 1rem;
+    opacity: 0;
+    animation: fadeIn 0.5s forwards;
+    animation-delay: calc(var(--line-index) * 0.5s);
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+/* === АРХИВ (Товары по одному на строку) === */
+.archive-section {
+    min-height: 200vh; /* Глубокий скролл */
+}
+
+.product-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+}
+
+.product-item {
+    background: linear-gradient(90deg,
+        rgba(0, 34, 0, 0.8) 0%,
+        rgba(0, 17, 0, 0.9) 50%,
+        rgba(0, 34, 0, 0.8) 100%);
+    border: 1px solid var(--border-hack);
+    padding: 3rem;
+    position: relative;
+    transition: all 0.3s;
+    min-height: 300px;
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 3rem;
+    align-items: center;
+}
+
+.product-item::before {
+    content: '[PRODUCT]';
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
+
+.product-item:hover {
+    border-color: var(--hacker-green);
+    box-shadow:
+        0 0 30px var(--glow-green),
+        inset 0 0 30px var(--glow-dark);
+    transform: translateX(10px);
+}
+
+.product-icon {
+    width: 200px;
+    height: 200px;
+    background: rgba(0, 255, 0, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--cyber-green);
+    font-size: 4rem;
+    color: var(--hacker-green);
+}
+
+.product-info {
+    flex: 1;
+}
+
+.product-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2rem;
+    color: var(--hacker-green);
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.product-category {
+    display: inline-block;
+    background: rgba(0, 255, 0, 0.2);
+    color: var(--toxic-green);
+    padding: 0.3rem 1rem;
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--cyber-green);
+}
+
+.product-description {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 2rem;
+}
+
+.product-details {
+    display: flex;
+    gap: 3rem;
+    margin-bottom: 2rem;
+}
+
+.detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.detail-label {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.detail-value {
+    color: var(--hacker-green);
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.product-price {
+    font-size: 2.5rem;
+    color: var(--toxic-green);
+    font-weight: bold;
+    position: relative;
+    display: inline-block;
+    margin-bottom: 2rem;
+}
+
+.product-actions {
+    display: flex;
+    gap: 1rem;
+}
+
+/* === СИСТЕМА === */
+.system-section {
+    background: rgba(0, 17, 0, 0.7);
+    border: 1px solid var(--cyber-green);
+    padding: 4rem;
+    margin: 4rem 0;
+}
+
+.system-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 3rem;
+    margin-top: 3rem;
+}
+
+.system-card {
+    background: rgba(0, 34, 0, 0.5);
+    border: 1px solid var(--border-hack);
+    padding: 2rem;
+    position: relative;
+    transition: all 0.3s;
+}
+
+.system-card:hover {
+    border-color: var(--hacker-green);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px var(--glow-dark);
+}
+
+.system-card::before {
+    content: '✓';
+    position: absolute;
+    top: -15px;
+    left: -15px;
+    width: 30px;
+    height: 30px;
+    background: var(--hacker-green);
+    color: var(--void-black);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.system-card h3 {
+    color: var(--hacker-green);
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    font-family: 'Orbitron', sans-serif;
+}
+
+.system-card p {
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+/* === СВЯЗЬ (Формы) === */
+.contact-section {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.contact-form {
+    background: rgba(0, 17, 0, 0.7);
+    border: 1px solid var(--cyber-green);
+    padding: 3rem;
+}
+
+.form-group {
+    margin-bottom: 2rem;
+    position: relative;
+}
+
+.form-label {
+    display: block;
+    color: var(--hacker-green);
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.form-control {
+    width: 100%;
+    background: rgba(0, 34, 0, 0.5);
+    border: 1px solid var(--border-hack);
+    color: var(--text-primary);
+    padding: 1rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1rem;
+    transition: all 0.3s;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--hacker-green);
+    box-shadow: 0 0 20px var(--glow-green);
+}
+
+textarea.form-control {
+    min-height: 200px;
+    resize: vertical;
+}
+
+.form-help {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+}
+
+/* === ДОСТУП (Регистрация/Логин) === */
+.access-section {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.access-tabs {
+    display: flex;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--border-hack);
+}
+
+.access-tab {
+    padding: 1rem 2rem;
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1rem;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.3s;
+}
+
+.access-tab.active {
+    color: var(--hacker-green);
+}
+
+.access-tab.active::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--hacker-green);
+}
+
+.access-tab:hover:not(.active) {
+    color: var(--toxic-green);
+}
+
+.access-form {
+    background: rgba(0, 17, 0, 0.7);
+    border: 1px solid var(--cyber-green);
+    padding: 3rem;
+}
+
+/* === ФУТЕР === */
+.footer {
+    background: rgba(0, 17, 0, 0.95);
+    border-top: 1px solid var(--cyber-green);
+    padding: 4rem 0 2rem;
+    margin-top: 6rem;
+    position: relative;
+}
+
+.footer::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg,
+        transparent,
+        var(--hacker-green),
+        transparent);
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 3rem;
+    margin-bottom: 3rem;
+}
+
+.footer-section h3 {
+    color: var(--hacker-green);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    position: relative;
+    padding-bottom: 0.5rem;
+}
+
+.footer-section h3::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 50px;
+    height: 2px;
+    background: var(--hacker-green);
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.footer-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.footer-links a::before {
+    content: '>';
+    color: var(--cyber-green);
+    transition: all 0.3s;
+}
+
+.footer-links a:hover {
+    color: var(--hacker-green);
+    padding-left: 10px;
+}
+
+.footer-links a:hover::before {
+    color: var(--hacker-green);
+}
+
+.footer-info {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.copyright {
+    text-align: center;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border-hack);
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* === СИСТЕМНЫЕ СООБЩЕНИЯ === */
+.system-message {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background: rgba(0, 34, 0, 0.95);
+    border: 1px solid var(--hacker-green);
+    padding: 1rem 2rem;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--hacker-green);
+    z-index: 10000;
+    box-shadow: 0 0 30px var(--glow-green);
+    animation: messageSlide 0.3s ease-out;
+}
+
+@keyframes messageSlide {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* === АДАПТИВНОСТЬ === */
+@media (max-width: 1024px) {
+    .product-item {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .product-icon {
+        width: 150px;
+        height: 150px;
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 0 1rem;
+    }
+
+    .navbar {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1rem;
+    }
+
+    .section-title {
+        font-size: 2rem;
+    }
+
+    .terminal-container {
+        padding: 2rem;
+    }
+
+    .product-item {
+        padding: 2rem;
+    }
+
+    .product-details {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .section-title {
+        font-size: 1.5rem;
+    }
+
+    .btn {
+        padding: 0.6rem 1.5rem;
+        font-size: 0.9rem;
+    }
+
+    .terminal-container {
+        padding: 1.5rem;
+    }
+
+    .product-item {
+        padding: 1.5rem;
+    }
+}

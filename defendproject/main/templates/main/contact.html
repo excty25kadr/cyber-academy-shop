@@ -1,0 +1,179 @@
+{% extends 'base.html' %}
+
+{% block title %}Связь - DARKNET ACADEMY{% endblock %}
+
+{% block content %}
+<section class="section contact-section">
+    <h1 class="section-title">ЗАШИФРОВАННЫЙ КАНАЛ СВЯЗИ</h1>
+    
+    <div class="contact-form">
+        <div class="terminal-line" style="margin-bottom: 2rem;">
+            > INIT_ENCRYPTED_CHANNEL --secure
+        </div>
+        
+        <form method="post" id="contactForm">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label class="form-label">ВАШ ИДЕНТИФИКАТОР</label>
+                <input type="text" class="form-control" name="name" required 
+                       placeholder="Введите псевдоним или ID" maxlength="50">
+                <div class="form-help">Используйте псевдоним для анонимности</div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">КОНТАКТ ДЛЯ ОТВЕТА</label>
+                <input type="text" class="form-control" name="contact" required 
+                       placeholder="Telegram / Signal / Email / PGP" maxlength="100">
+                <div class="form-help">Укажите зашифрованный канал связи</div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">КАТЕГОРИЯ</label>
+                <select class="form-control" name="category" required>
+                    <option value="">Выберите категорию</option>
+                    <option value="technical">Техническая поддержка</option>
+                    <option value="partnership">Партнерство / Коллаборация</option>
+                    <option value="content">Предложение контента</option>
+                    <option value="security">Сообщение об уязвимости</option>
+                    <option value="other">Другое</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">СООБЩЕНИЕ</label>
+                <textarea class="form-control" name="message" required 
+                          placeholder="Введите ваше сообщение..." rows="8" maxlength="2000"></textarea>
+                <div class="form-help">
+                    Сообщение будет зашифровано перед отправкой. Максимум 2000 символов.
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                    <input type="checkbox" id="encrypt" name="encrypt" checked>
+                    <label for="encrypt" style="color: var(--text-secondary); cursor: pointer;">
+                        Шифровать сообщение PGP
+                    </label>
+                </div>
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <input type="checkbox" id="anonymous" name="anonymous">
+                    <label for="anonymous" style="color: var(--text-secondary); cursor: pointer;">
+                        Отправить анонимно (без идентификатора)
+                    </label>
+                </div>
+            </div>
+            
+            <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                <button type="submit" class="btn" style="flex: 1;">
+                    <span><i class="fas fa-paper-plane"></i> ОТПРАВИТЬ ШИФРОВАННОЕ СООБЩЕНИЕ</span>
+                </button>
+                <button type="reset" class="btn-secondary" style="flex: 1;">
+                    <span><i class="fas fa-undo"></i> ОЧИСТИТЬ</span>
+                </button>
+            </div>
+        </form>
+        
+        <div style="margin-top: 3rem; padding: 2rem; background: rgba(0, 34, 0, 0.5); border: 1px solid var(--border-hack);">
+            <h3 style="color: var(--hacker-green); margin-bottom: 1rem;">
+                <i class="fas fa-shield-alt"></i> ИНФОРМАЦИЯ О БЕЗОПАСНОСТИ
+            </h3>
+            <div style="color: var(--text-secondary); line-height: 1.6;">
+                <p>1. Все сообщения шифруются с использованием AES-256 перед отправкой</p>
+                <p>2. Мы не храним метаданные о вашем соединении</p>
+                <p>3. Для максимальной безопасности используйте PGP шифрование</p>
+                <p>4. Ответ придет на указанный вами защищенный канал связи</p>
+                <p>5. Среднее время ответа: 24-72 часа</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="system-section" style="margin-top: 4rem;">
+        <h2 style="color: var(--hacker-green); margin-bottom: 2rem;">АЛЬТЕРНАТИВНЫЕ КАНАЛЫ СВЯЗИ</h2>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+            <div style="background: rgba(0, 34, 0, 0.5); padding: 1.5rem; border: 1px solid var(--border-hack);">
+                <h3 style="color: var(--toxic-green); margin-bottom: 1rem;">PGP КЛЮЧ</h3>
+                <div style="font-family: 'Share Tech Mono', monospace; font-size: 0.9rem; color: var(--text-muted); word-break: break-all;">
+                    -----BEGIN PGP PUBLIC KEY BLOCK-----<br>
+                    mQENBF4wB1kBCADLpB9gUv... [сокращено]<br>
+                    -----END PGP PUBLIC KEY BLOCK-----
+                </div>
+                <a href="#" class="btn-secondary" style="margin-top: 1rem; width: 100%;">
+                    <span>СКАЧАТЬ ПОЛНЫЙ КЛЮЧ</span>
+                </a>
+            </div>
+            
+            <div style="background: rgba(0, 34, 0, 0.5); padding: 1.5rem; border: 1px solid var(--border-hack);">
+                <h3 style="color: var(--toxic-green); margin-bottom: 1rem;">SIGNAL</h3>
+                <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+                    Для срочных сообщений о безопасности
+                </p>
+                <div style="font-family: 'Share Tech Mono', monospace; color: var(--text-primary);">
+                    +X XXX XXX-XX-XX
+                </div>
+                <button class="btn-secondary" style="margin-top: 1rem; width: 100%;" onclick="copySignal()">
+                    <span>СКОПИРОВАТЬ НОМЕР</span>
+                </button>
+            </div>
+            
+            <div style="background: rgba(0, 34, 0, 0.5); padding: 1.5rem; border: 1px solid var(--border-hack);">
+                <h3 style="color: var(--toxic-green); margin-bottom: 1rem;">ТЕХНИЧЕСКИЕ ВОПРОСЫ</h3>
+                <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+                    Форум для обсуждения технических вопросов
+                </p>
+                <a href="#" class="btn-secondary" style="margin-top: 1rem; width: 100%;">
+                    <span>ПЕРЕЙТИ НА ФОРУМ</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+function copySignal() {
+    const signalNumber = '+X XXX XXX-XX-XX';
+    navigator.clipboard.writeText(signalNumber).then(() => {
+        alert('Номер Signal скопирован в буфер обмена');
+    });
+}
+
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+    const name = this.querySelector('[name="name"]');
+    const contact = this.querySelector('[name="contact"]');
+    const message = this.querySelector('[name="message"]');
+    
+    if (!name.value.trim() && !this.querySelector('[name="anonymous"]').checked) {
+        e.preventDefault();
+        alert('Введите идентификатор или выберите анонимную отправку');
+        name.focus();
+        return;
+    }
+    
+    if (!contact.value.trim()) {
+        e.preventDefault();
+        alert('Укажите контакт для ответа');
+        contact.focus();
+        return;
+    }
+    
+    if (!message.value.trim()) {
+        e.preventDefault();
+        alert('Введите сообщение');
+        message.focus();
+        return;
+    }
+    
+    if (message.value.length > 2000) {
+        e.preventDefault();
+        alert('Сообщение слишком длинное (максимум 2000 символов)');
+        message.focus();
+        return;
+    }
+
+    if (this.querySelector('[name="encrypt"]').checked) {
+        alert('Сообщение будет зашифровано перед отправкой...');
+    }
+});
+</script>
+{% endblock %}

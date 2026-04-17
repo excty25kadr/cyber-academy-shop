@@ -1,0 +1,603 @@
+{% extends 'base.html' %}
+
+{% block title %}Терминал - DARKNET ACADEMY{% endblock %}
+
+{% block content %}
+<section class="section terminal-section">
+    <div class="terminal-container" style="padding: 2rem;">
+        <div class="terminal-header">
+            <div class="terminal-prompt">user@darknet-academy:~$</div>
+            <div class="terminal-command typing-effect">welcome --help</div>
+        </div>
+
+        <div id="terminal-history" class="terminal-output" style="min-height: 300px; max-height: 500px; overflow-y: auto; margin-bottom: 1rem;">
+            <div class="terminal-line">
+                ДОБРО ПОЖАЛОВАТЬ В DARKNET ACADEMY
+            </div>
+            <div class="terminal-line">
+                Для просмотра доступных команд введите: help
+            </div>
+            <div class="terminal-line">
+                ─────────────────────────────────────────────────
+            </div>
+        </div>
+
+        <div class="terminal-input">
+            <div class="form-group">
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <span style="color: var(--hacker-green); font-weight: bold;">></span>
+                    <input type="text" id="terminal-input" class="form-control"
+                           placeholder="Введите команду..." autofocus
+                           style="background: transparent; border: none; border-bottom: 1px solid var(--cyber-green); color: var(--text-primary); flex-grow: 1;">
+                </div>
+            </div>
+        </div>
+
+        <div style="margin-top: 1rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+            <span style="color: var(--text-muted); font-size: 0.9rem;">help</span>
+            <span style="color: var(--text-muted); font-size: 0.9rem;">ls</span>
+            <span style="color: var(--text-muted); font-size: 0.9rem;">whoami</span>
+            <span style="color: var(--text-muted); font-size: 0.9rem;">clear</span>
+            <span style="color: var(--text-muted); font-size: 0.9rem;">date</span>
+            <span style="color: var(--text-muted); font-size: 0.9rem;">time</span>
+            <span style="color: var(--text-muted); font-size: 0.9rem;">cat [file]</span>
+            <span style="color: var(--text-muted); font-size: 0.9rem;">echo</span>
+        </div>
+    </div>
+</section>
+
+<input type="hidden" id="current-path" value="~">
+
+<script>
+
+class Terminal {
+    constructor() {
+        this.history = [];
+        this.historyIndex = -1;
+        this.currentPath = '~';
+        this.commands = {};
+        this.init();
+    }
+
+    init() {
+        this.input = document.getElementById('terminal-input');
+        this.historyDiv = document.getElementById('terminal-history');
+
+        this.registerCommands();
+
+        this.input.addEventListener('keydown', (e) => this.handleKeyDown(e));
+
+        this.historyDiv.addEventListener('click', () => this.input.focus());
+
+        this.printLine('Система готова к работе. Введите help для списка команд.');
+    }
+
+    registerCommands() {
+        this.commands = {
+            'help': {
+                description: 'Показать список доступных команд',
+                handler: () => this.showHelp()
+            },
+            'ls': {
+                description: 'Показать содержимое текущей директории',
+                handler: () => this.listDirectory()
+            },
+            'clear': {
+                description: 'Очистить экран терминала',
+                handler: () => this.clearScreen()
+            },
+            'whoami': {
+                description: 'Показать информацию о текущем пользователе',
+                handler: () => this.showUserInfo()
+            },
+            'date': {
+                description: 'Показать текущую дату',
+                handler: () => this.showDate()
+            },
+            'time': {
+                description: 'Показать текущее время',
+                handler: () => this.showTime()
+            },
+            'echo': {
+                description: 'Вывести текст (использование: echo [текст])',
+                handler: (args) => this.echo(args)
+            },
+            'cat': {
+                description: 'Прочитать файл (использование: cat [файл])',
+                handler: (args) => this.cat(args)
+            },
+            'pwd': {
+                description: 'Показать текущую директорию',
+                handler: () => this.printLine(this.currentPath)
+            },
+            'cd': {
+                description: 'Сменить директорию (использование: cd [путь])',
+                handler: (args) => this.changeDirectory(args)
+            },
+            'search': {
+                description: 'Поиск по курсам (использование: search [запрос])',
+                handler: (args) => this.searchCourses(args)
+            },
+            'buy': {
+                description: 'Купить курс (использование: buy [id])',
+                handler: (args) => this.buyCourse(args)
+            },
+            'info': {
+                description: 'Информация о системе',
+                handler: () => this.showSystemInfo()
+            },
+            'fortune': {
+                description: 'Показать случайное сообщение',
+                handler: () => this.showFortune()
+            },
+            'calc': {
+                description: 'Простой калькулятор (использование: calc 2+2)',
+                handler: (args) => this.calculate(args)
+            },
+            'history': {
+                description: 'Показать историю команд',
+                handler: () => this.showHistory()
+            },
+            'uptime': {
+                description: 'Показать время работы терминала',
+                handler: () => this.showUptime()
+            }
+        };
+    }
+
+    handleKeyDown(e) {
+        if (e.key === 'Enter') {
+            this.executeCommand();
+        } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            this.navigateHistory('up');
+        } else if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            this.navigateHistory('down');
+        } else if (e.key === 'Tab') {
+            e.preventDefault();
+            this.autoComplete();
+        }
+    }
+
+    executeCommand() {
+        const input = this.input.value.trim();
+        if (!input) return;
+
+        this.history.push(input);
+        this.historyIndex = this.history.length;
+
+        this.printLine(`> ${input}`);
+
+        const parts = input.split(' ');
+        const cmd = parts[0].toLowerCase();
+        const args = parts.slice(1);
+
+        if (this.commands[cmd]) {
+            this.commands[cmd].handler(args);
+        } else {
+            this.printLine(`Команда не найдена: ${cmd}. Введите 'help' для списка команд.`);
+        }
+
+        this.input.value = '';
+
+        this.scrollToBottom();
+    }
+
+    printLine(text, isError = false) {
+        const line = document.createElement('div');
+        line.className = 'terminal-line';
+        line.style.marginBottom = '0.5rem';
+        line.style.color = isError ? 'var(--warning-red)' : 'var(--text-secondary)';
+        line.innerHTML = text;
+        this.historyDiv.appendChild(line);
+    }
+
+    printTable(data, headers) {
+
+        let output = '<pre style="color: var(--hacker-green);">';
+
+        headers.forEach(header => {
+            output += header.padEnd(20, ' ') + ' ';
+        });
+        output += '\n' + '─'.repeat(headers.length * 21) + '\n';
+
+        data.forEach(row => {
+            row.forEach(cell => {
+                output += cell.toString().padEnd(20, ' ') + ' ';
+            });
+            output += '\n';
+        });
+
+        output += '</pre>';
+        this.printLine(output);
+    }
+
+
+    showHelp() {
+        this.printLine('ДОСТУПНЫЕ КОМАНДЫ:');
+        this.printLine('─'.repeat(50));
+
+        const categories = {
+            'Навигация': ['help', 'ls', 'pwd', 'cd', 'clear'],
+            'Информация': ['whoami', 'date', 'time', 'info', 'uptime'],
+            'Файлы': ['cat', 'echo'],
+            'Поиск и покупки': ['search', 'buy'],
+            'Разное': ['fortune', 'calc', 'history']
+        };
+
+        for (const [category, cmds] of Object.entries(categories)) {
+            this.printLine(`\n${category}:`);
+            cmds.forEach(cmd => {
+                if (this.commands[cmd]) {
+                    this.printLine(`  ${cmd.padEnd(12)} - ${this.commands[cmd].description}`);
+                }
+            });
+        }
+    }
+
+    listDirectory() {
+
+        const files = [
+            { name: 'README.txt', size: '2KB', type: 'text' },
+            { name: 'курсы/', size: 'DIR', type: 'dir' },
+            { name: 'инструменты/', size: 'DIR', type: 'dir' },
+            { name: 'сертификаты/', size: 'DIR', type: 'dir' },
+            { name: 'заметки.txt', size: '1KB', type: 'text' },
+            { name: 'задания/', size: 'DIR', type: 'dir' }
+        ];
+
+        this.printTable(
+            files.map(f => [f.name, f.size, f.type]),
+            ['Имя', 'Размер', 'Тип']
+        );
+    }
+
+    clearScreen() {
+        this.historyDiv.innerHTML = '';
+        this.printLine('Терминал очищен.');
+    }
+
+    showUserInfo() {
+        {% if user.is_authenticated %}
+        const userInfo = [
+            ['Имя пользователя:', '{{ user.username }}'],
+            ['Email:', '{{ user.email|default:"не указан" }}'],
+            ['Уровень доступа:', 'STANDARD'],
+            ['Дата регистрации:', '{{ user.date_joined|date:"d.m.Y" }}'],
+            ['Куплено курсов:', '3']
+        ];
+        {% else %}
+        const userInfo = [
+            ['Имя пользователя:', 'Гость'],
+            ['Уровень доступа:', 'VISITOR'],
+            ['Статус:', 'Не авторизован'],
+            ['Действие:', 'Введите "login" для входа']
+        ];
+        {% endif %}
+
+        this.printTable(userInfo, ['Параметр', 'Значение']);
+    }
+
+    showDate() {
+        const now = new Date();
+        const options = { year: 'numeric', month: 'long', day: 'numeric' };
+        this.printLine(`Текущая дата: ${now.toLocaleDateString('ru-RU', options)}`);
+    }
+
+    showTime() {
+        const now = new Date();
+        this.printLine(`Текущее время: ${now.toLocaleTimeString('ru-RU')}`);
+    }
+
+    echo(args) {
+        if (args.length === 0) {
+            this.printLine('Использование: echo [текст]');
+            return;
+        }
+        this.printLine(args.join(' '));
+    }
+
+    cat(args) {
+        if (args.length === 0) {
+            this.printLine('Использование: cat [файл]');
+            return;
+        }
+
+        const filename = args[0];
+
+        const files = {
+            'README.txt': 'ДОБРО ПОЖАЛОВАТЬ В DARKNET ACADEMY\n\nЭтот терминал предоставляет доступ к курсам и инструментам.\nДля начала работы введите help.',
+            'заметки.txt': 'План изучения:\n1. Криптография\n2. Анонимность\n3. OSINT\n4. Пентест',
+            'help.txt': 'Основные команды:\n- help - справка\n- ls - список файлов\n- clear - очистить экран'
+        };
+
+        if (files[filename]) {
+            this.printLine(files[filename]);
+        } else {
+            this.printLine(`Файл '${filename}' не найден.`, true);
+        }
+    }
+
+    changeDirectory(args) {
+        const path = args[0] || '~';
+
+        if (path === '~' || path === '/') {
+            this.currentPath = '~';
+            this.printLine('Перешли в домашнюю директорию');
+        } else if (path === 'курсы') {
+            this.currentPath = '~/курсы';
+            this.printLine('Перешли в директорию курсов');
+        } else if (path === 'инструменты') {
+            this.currentPath = '~/инструменты';
+            this.printLine('Перешли в директорию инструментов');
+        } else if (path === '..') {
+            if (this.currentPath !== '~') {
+                this.currentPath = '~';
+                this.printLine('Вернулись в домашнюю директорию');
+            } else {
+                this.printLine('Уже в корневой директории');
+            }
+        } else {
+            this.printLine(`Директория '${path}' не найдена`, true);
+        }
+    }
+
+    searchCourses(args) {
+        const query = args.join(' ').toLowerCase();
+
+        if (!query) {
+            this.printLine('Использование: search [запрос]');
+            return;
+        }
+
+        const courses = [
+            { id: 1, name: 'Полный гайд по анонимности', category: 'Безопасность', price: '2999 ₽' },
+            { id: 2, name: 'Криптография для хакеров', category: 'Криптография', price: '2499 ₽' },
+            { id: 3, name: 'Обход систем обнаружения', category: 'Пентест', price: '3299 ₽' },
+            { id: 4, name: 'Social Engineering', category: 'Социнженерия', price: '2799 ₽' },
+            { id: 5, name: 'Малвар анализ и реверс', category: 'Реверс', price: '3999 ₽' }
+        ];
+
+        const results = courses.filter(c =>
+            c.name.toLowerCase().includes(query) ||
+            c.category.toLowerCase().includes(query)
+        );
+
+        if (results.length > 0) {
+            this.printLine(`Найдено курсов: ${results.length}`);
+            this.printTable(
+                results.map(r => [r.id, r.name, r.category, r.price]),
+                ['ID', 'Название', 'Категория', 'Цена']
+            );
+            this.printLine('Для покупки введите: buy [ID]');
+        } else {
+            this.printLine(`По запросу '${query}' ничего не найдено`);
+        }
+    }
+
+    buyCourse(args) {
+        if (args.length === 0) {
+            this.printLine('Использование: buy [ID курса]');
+            return;
+        }
+
+        const courseId = args[0];
+
+        {% if user.is_authenticated %}
+        this.printLine(`Курс #${courseId} добавлен в корзину.`);
+        this.printLine('Для оформления покупки перейдите в раздел "ПРОФИЛЬ".');
+
+        setTimeout(() => {
+            const message = document.createElement('div');
+            message.className = 'system-message';
+            message.innerHTML = `Курс #${courseId} добавлен в корзину`;
+            document.body.appendChild(message);
+            setTimeout(() => message.remove(), 5000);
+        }, 100);
+        {% else %}
+        this.printLine('Для покупки необходимо авторизоваться.', true);
+        this.printLine('Введите "login" или перейдите в раздел "ДОСТУП"');
+        {% endif %}
+    }
+
+    showSystemInfo() {
+        const info = [
+            ['Система:', 'DARKNET ACADEMY v2.0.1'],
+            ['Ядро:', 'Linux 5.4.0-x86_64'],
+            ['Шифрование:', 'AES-256, RSA-4096'],
+            ['Статус:', 'Активен'],
+            ['Пользователей онлайн:', '127'],
+            ['Доступных курсов:', '47']
+        ];
+
+        this.printTable(info, ['Параметр', 'Значение']);
+    }
+
+    showFortune() {
+        const fortunes = [
+            'Хороший хакер - это не тот, кто знает все, а тот, кто знает, где искать.',
+            'Безопасность - это не продукт, а процесс.',
+            'Единственная защищенная система - это та, которая выключена.',
+            'Социальная инженерия обходит любой файервол.',
+            'Доверие - самая большая уязвимость в безопасности.',
+            'Ваш пароль не должен быть датой рождения вашей кошки.',
+            'Анонимность - это не паранойя, это осознанный выбор.'
+        ];
+
+        const random = fortunes[Math.floor(Math.random() * fortunes.length)];
+        this.printLine(`"${random}"`);
+    }
+
+    calculate(args) {
+        if (args.length === 0) {
+            this.printLine('Использование: calc [выражение] (например: calc 2+2)');
+            return;
+        }
+
+        try {
+            const expression = args.join('');
+
+            if (/^[0-9+\-*/%().\s]+$/.test(expression)) {
+                const result = eval(expression);
+                this.printLine(`${expression} = ${result}`);
+            } else {
+                this.printLine('Недопустимые символы в выражении', true);
+            }
+        } catch (e) {
+            this.printLine('Ошибка в выражении', true);
+        }
+    }
+
+    showHistory() {
+        if (this.history.length === 0) {
+            this.printLine('История команд пуста');
+            return;
+        }
+
+        this.printLine('ИСТОРИЯ КОМАНД:');
+        this.history.forEach((cmd, index) => {
+            this.printLine(`  ${index + 1}. ${cmd}`);
+        });
+    }
+
+    showUptime() {
+
+        const uptime = Math.floor(Math.random() * 1000) + 100;
+        this.printLine(`Время работы терминала: ${uptime} секунд`);
+    }
+
+    navigateHistory(direction) {
+        if (this.history.length === 0) return;
+
+        if (direction === 'up') {
+            this.historyIndex = Math.max(0, this.historyIndex - 1);
+        } else {
+            this.historyIndex = Math.min(this.history.length, this.historyIndex + 1);
+        }
+
+        if (this.historyIndex < this.history.length) {
+            this.input.value = this.history[this.historyIndex];
+        } else {
+            this.input.value = '';
+        }
+    }
+
+    autoComplete() {
+        const input = this.input.value.trim();
+        if (!input) {
+            const commands = Object.keys(this.commands).sort();
+            this.printLine('Доступные команды: ' + commands.join(', '));
+            return;
+        }
+
+        const matches = Object.keys(this.commands).filter(cmd => cmd.startsWith(input));
+
+        if (matches.length === 1) {
+            this.input.value = matches[0];
+        } else if (matches.length > 1) {
+            this.printLine('Возможные команды: ' + matches.join(', '));
+        }
+    }
+
+    scrollToBottom() {
+        this.historyDiv.scrollTop = this.historyDiv.scrollHeight;
+    }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    window.terminal = new Terminal();
+
+    {% if not user.is_authenticated %}
+    terminal.commands['login'] = {
+        description: 'Перейти на страницу входа',
+        handler: () => {
+            terminal.printLine('Перенаправление на страницу входа...');
+            setTimeout(() => {
+                window.location.href = "{% url 'access' %}?tab=login";
+            }, 1000);
+        }
+    };
+
+    terminal.commands['register'] = {
+        description: 'Перейти на страницу регистрации',
+        handler: () => {
+            terminal.printLine('Перенаправление на страницу регистрации...');
+            setTimeout(() => {
+                window.location.href = "{% url 'access' %}?tab=register";
+            }, 1000);
+        }
+    };
+    {% endif %}
+});
+</script>
+
+<style>
+.terminal-container {
+    background: rgba(0, 17, 0, 0.9);
+    border: 1px solid var(--cyber-green);
+    box-shadow: 0 0 30px var(--glow-dark);
+}
+
+#terminal-history {
+    font-family: 'Share Tech Mono', monospace;
+    scrollbar-width: thin;
+    scrollbar-color: var(--hacker-green) var(--dark-moss);
+}
+
+#terminal-history::-webkit-scrollbar {
+    width: 8px;
+}
+
+#terminal-history::-webkit-scrollbar-track {
+    background: var(--dark-moss);
+}
+
+#terminal-history::-webkit-scrollbar-thumb {
+    background: var(--hacker-green);
+    border-radius: 4px;
+}
+
+#terminal-history::-webkit-scrollbar-thumb:hover {
+    background: var(--toxic-green);
+}
+
+.terminal-line {
+    white-space: pre-wrap;
+    word-break: break-all;
+}
+
+#terminal-input {
+    caret-color: var(--hacker-green);
+    animation: cursorBlink 1s infinite;
+}
+
+@keyframes cursorBlink {
+    0%, 100% { border-bottom-color: var(--hacker-green); }
+    50% { border-bottom-color: transparent; }
+}
+
+.system-message {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: rgba(0, 34, 0, 0.95);
+    border: 1px solid var(--hacker-green);
+    padding: 1rem 2rem;
+    color: var(--hacker-green);
+    z-index: 10000;
+    animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+</style>
+{% endblock %}

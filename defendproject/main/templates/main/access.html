@@ -1,0 +1,313 @@
+{% extends 'base.html' %}
+
+{% block title %}Доступ - DARKNET ACADEMY{% endblock %}
+
+{% block content %}
+<section class="section access-section">
+    <h1 class="section-title">КОНТРОЛЬ ДОСТУПА</h1>
+    
+    <div class="access-tabs">
+        <button class="access-tab {% if active_tab == 'login' %}active{% endif %}" data-target="login-form">
+            ВХОД В СИСТЕМУ
+        </button>
+        <button class="access-tab {% if active_tab == 'register' %}active{% endif %}" data-target="register-form">
+            РЕГИСТРАЦИЯ
+        </button>
+        <button class="access-tab" data-target="recovery-form">
+            ВОССТАНОВЛЕНИЕ ДОСТУПА
+        </button>
+    </div>
+
+    <div id="login-form" class="access-form" style="display: {% if active_tab == 'login' %}block{% else %}none{% endif %};">
+        <div class="terminal-line" style="margin-bottom: 2rem;">
+            > AUTHENTICATION_PROTOCOL --init
+        </div>
+        
+        <form method="post">
+            {% csrf_token %}
+            <input type="hidden" name="login" value="1">
+            
+            <div class="form-group">
+                <label class="form-label">ИМЯ ПОЛЬЗОВАТЕЛЯ</label>
+                <input type="text" class="form-control" name="username" required 
+                       placeholder="Введите ваш логин" autocomplete="username">
+                <div class="form-help">Используйте только латинские буквы и цифры</div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">ПАРОЛЬ</label>
+                <input type="password" class="form-control" name="password" required 
+                       placeholder="Введите ваш пароль" autocomplete="current-password">
+                <div class="form-help">Пароль должен содержать минимум 6 символов</div>
+            </div>
+            
+            <div class="form-group">
+                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                    <input type="checkbox" id="remember" name="remember">
+                    <label for="remember" style="color: var(--text-secondary); cursor: pointer;">
+                        Запомнить сессию
+                    </label>
+                </div>
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <input type="checkbox" id="secure" name="secure" checked>
+                    <label for="secure" style="color: var(--text-secondary); cursor: pointer;">
+                        Безопасное соединение (HTTPS)
+                    </label>
+                </div>
+            </div>
+            
+            <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                <button type="submit" class="btn" style="flex: 2;">
+                    <span><i class="fas fa-terminal"></i> ВОЙТИ В СИСТЕМУ</span>
+                </button>
+                <button type="button" class="btn-secondary" onclick="showTab('recovery-form')" style="flex: 1;">
+                    <span>ЗАБЫЛИ ПАРОЛЬ?</span>
+                </button>
+            </div>
+        </form>
+        
+        <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--border-hack);">
+            <h3 style="color: var(--hacker-green); margin-bottom: 1rem;">
+                <i class="fas fa-shield-alt"></i> РЕКОМЕНДАЦИИ ПО БЕЗОПАСНОСТИ
+            </h3>
+            <div style="color: var(--text-secondary); line-height: 1.6;">
+                <p>• Используйте уникальный пароль для этой системы</p>
+                <p>• Включите двухфакторную аутентификацию после входа</p>
+                <p>• Не используйте публичные сети Wi-Fi для входа</p>
+                <p>• Регулярно обновляйте пароль</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="register-form" class="access-form" style="display: {% if active_tab == 'register' %}block{% else %}none{% endif %};">
+        <div class="terminal-line" style="margin-bottom: 2rem;">
+            > NEW_USER_REGISTRATION --init
+        </div>
+        
+        <form method="post">
+            {% csrf_token %}
+            <input type="hidden" name="register" value="1">
+            
+            <div class="form-group">
+                <label class="form-label">ВЫБЕРИТЕ ЛОГИН</label>
+                <input type="text" class="form-control" name="username" required 
+                       placeholder="Придумайте уникальный логин" autocomplete="username">
+                <div class="form-help">3-20 символов, только латинские буквы, цифры и _</div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">EMAIL (ОПЦИОНАЛЬНО)</label>
+                <input type="email" class="form-control" name="email" 
+                       placeholder="example@secure.com" autocomplete="email">
+                <div class="form-help">Для восстановления доступа. Рекомендуется использовать временную почту</div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">СОЗДАЙТЕ СИЛЬНЫЙ ПАРОЛЬ</label>
+                <input type="password" class="form-control" name="password1" required 
+                       placeholder="Минимум 8 символов" autocomplete="new-password">
+                <div class="form-help">Используйте буквы, цифры и специальные символы</div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">ПОДТВЕРДИТЕ ПАРОЛЬ</label>
+                <input type="password" class="form-control" name="password2" required 
+                       placeholder="Повторите пароль" autocomplete="new-password">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">КЛЮЧ ДОСТУПА (ОПЦИОНАЛЬНО)</label>
+                <input type="text" class="form-control" name="access_key" 
+                       placeholder="Если у вас есть пригласительный код">
+                <div class="form-help">Требуется для доступа к premium материалам</div>
+            </div>
+            
+            <div class="form-group">
+                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                    <input type="checkbox" id="terms" name="terms" required>
+                    <label for="terms" style="color: var(--text-secondary); cursor: pointer;">
+                        Я принимаю условия использования системы
+                    </label>
+                </div>
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <input type="checkbox" id="privacy" name="privacy" required>
+                    <label for="privacy" style="color: var(--text-secondary); cursor: pointer;">
+                        Я согласен с политикой конфиденциальности
+                    </label>
+                </div>
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <input type="checkbox" id="age" name="age" required>
+                    <label for="age" style="color: var(--text-secondary); cursor: pointer;">
+                        Мне исполнилось 18 лет
+                    </label>
+                </div>
+            </div>
+            
+            <div style="margin-top: 2rem;">
+                <button type="submit" class="btn" style="width: 100%;">
+                    <span><i class="fas fa-user-plus"></i> СОЗДАТЬ АККАУНТ</span>
+                </button>
+            </div>
+        </form>
+        
+        <div style="margin-top: 2rem; padding: 1.5rem; background: rgba(0, 34, 0, 0.3); border: 1px solid var(--border-hack);">
+            <h3 style="color: var(--toxic-green); margin-bottom: 0.5rem;">
+                <i class="fas fa-exclamation-triangle"></i> ВАЖНАЯ ИНФОРМАЦИЯ
+            </h3>
+            <div style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;">
+                <p>• Мы не храним ваш пароль в открытом виде</p>
+                <p>• Все данные шифруются на стороне клиента</p>
+                <p>• Для максимальной анонимности используйте временную почту</p>
+                <p>• Запомните свой логин - восстановление через email может быть недоступно</p>
+                <p>• Регистрируясь, вы соглашаетесь использовать систему только в законных целях</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="recovery-form" class="access-form" style="display: none;">
+        <div class="terminal-line" style="margin-bottom: 2rem;">
+            > ACCESS_RECOVERY_PROTOCOL --init
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label">EMAIL ИЛИ ЛОГИН</label>
+            <input type="text" class="form-control" placeholder="Введите email или логин">
+            <div class="form-help">На указанный email придет инструкция по восстановлению</div>
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label">СЕКРЕТНЫЙ ВОПРОС</label>
+            <select class="form-control">
+                <option value="">Выберите секретный вопрос</option>
+                <option value="pet">Кличка первого питомца</option>
+                <option value="school">Название первой школы</option>
+                <option value="city">Город рождения</option>
+                <option value="mother">Девичья фамилия матери</option>
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label">ОТВЕТ НА СЕКРЕТНЫЙ ВОПРОС</label>
+            <input type="text" class="form-control" placeholder="Введите ответ">
+        </div>
+        
+        <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+            <button class="btn" style="flex: 1;" onclick="recoverAccess()">
+                <span><i class="fas fa-key"></i> ВОССТАНОВИТЬ ДОСТУП</span>
+            </button>
+            <button class="btn-secondary" style="flex: 1;" onclick="showTab('login-form')">
+                <span>ВЕРНУТЬСЯ К ВХОДУ</span>
+            </button>
+        </div>
+        
+        <div style="margin-top: 2rem; padding: 1.5rem; background: rgba(255, 0, 51, 0.1); border: 1px solid var(--warning-red);">
+            <h3 style="color: var(--warning-red); margin-bottom: 0.5rem;">
+                <i class="fas fa-exclamation-circle"></i> ВНИМАНИЕ
+            </h3>
+            <div style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;">
+                <p>Восстановление доступа возможно только если вы указали email при регистрации.</p>
+                <p>Процесс восстановления может занять до 24 часов.</p>
+                <p>После восстановления рекомендуется сменить пароль.</p>
+            </div>
+        </div>
+    </div>
+    
+    <div style="margin-top: 3rem; text-align: center;">
+        <p style="color: var(--text-muted);">
+            Система использует end-to-end шифрование. Ваши данные в безопасности.
+        </p>
+    </div>
+</section>
+
+<script>
+
+function showTab(tabId) {
+
+    document.querySelectorAll('.access-form').forEach(form => {
+        form.style.display = 'none';
+    });
+
+    document.querySelectorAll('.access-tab').forEach(tab => {
+        tab.classList.remove('active');
+    });
+
+    document.getElementById(tabId).style.display = 'block';
+
+    document.querySelector(`.access-tab[data-target="${tabId}"]`).classList.add('active');
+}
+
+document.querySelectorAll('.access-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+        showTab(tab.dataset.target);
+    });
+});
+
+function recoverAccess() {
+    const email = document.querySelector('#recovery-form input[type="text"]').value;
+    const question = document.querySelector('#recovery-form select').value;
+    const answer = document.querySelector('#recovery-form input[type="text"]:nth-child(3)').value;
+    
+    if (!email || !question || !answer) {
+        alert('Заполните все поля для восстановления доступа');
+        return;
+    }
+
+    const btn = document.querySelector('#recovery-form .btn');
+    const originalText = btn.innerHTML;
+    
+    btn.innerHTML = '<span><i class="fas fa-spinner fa-spin"></i> ОБРАБОТКА...</span>';
+    btn.disabled = true;
+    
+    setTimeout(() => {
+        btn.innerHTML = originalText;
+        btn.disabled = false;
+        alert('Запрос на восстановление отправлен. Проверьте вашу почту в течение 24 часов.');
+        showTab('login-form');
+    }, 2000);
+}
+
+function generatePassword() {
+    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*';
+    let password = '';
+    for (let i = 0; i < 12; i++) {
+        password += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+    
+    const passwordInput = document.querySelector('input[name="password1"]');
+    const confirmInput = document.querySelector('input[name="password2"]');
+    
+    if (passwordInput) {
+        passwordInput.value = password;
+        passwordInput.type = 'text';
+        
+        if (confirmInput) {
+            confirmInput.value = password;
+            confirmInput.type = 'text';
+        }
+        
+        // Возвращаем к типу password через 5 секунд
+        setTimeout(() => {
+            passwordInput.type = 'password';
+            if (confirmInput) confirmInput.type = 'password';
+        }, 5000);
+        
+        alert('Сгенерирован пароль: ' + password + '\nОн будет виден 5 секунд.');
+    }
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    const passwordGroup = document.querySelector('input[name="password1"]')?.parentNode;
+    if (passwordGroup) {
+        const generateBtn = document.createElement('button');
+        generateBtn.type = 'button';
+        generateBtn.className = 'btn-secondary';
+        generateBtn.style.marginTop = '0.5rem';
+        generateBtn.style.width = '100%';
+        generateBtn.innerHTML = '<span><i class="fas fa-random"></i> СГЕНЕРИРОВАТЬ СИЛЬНЫЙ ПАРОЛЬ</span>';
+        generateBtn.onclick = generatePassword;
+        
+        passwordGroup.appendChild(generateBtn);
+    }
+});
+</script>
+{% endblock %}

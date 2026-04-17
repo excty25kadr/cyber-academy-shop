@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+
+{% block title %}Система - DARKNET ACADEMY{% endblock %}
+
+{% block content %}
+<section class="section">
+    <h1 class="section-title">СИСТЕМА БЕЗОПАСНОСТИ</h1>
+
+    <div class="system-section">
+        <div class="terminal-line" style="margin-bottom: 2rem;">
+            SYSTEM_INFO --details
+        </div>
+
+        <div style="margin-bottom: 3rem;">
+            <h2 style="color: var(--hacker-green); margin-bottom: 1rem;">О ПЛАТФОРМЕ</h2>
+            <p style="color: var(--text-secondary); line-height: 1.8;">
+                DARKNET ACADEMY — это защищенная платформа для обмена знаниями в области кибербезопасности.
+                Мы предоставляем доступ к эксклюзивным материалам, созданным экспертами индустрии.
+                Все взаимодействия шифруются end-to-end, обеспечивая полную конфиденциальность.
+            </p>
+        </div>
+
+        <div class="system-grid">
+            {% for system in systems %}
+                <div class="system-card">
+                    <h3>{{ system.title }}</h3>
+                    <p>{{ system.description }}</p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="system-section" style="margin-top: 4rem;">
+        <h2 style="color: var(--hacker-green); margin-bottom: 2rem;">ТЕХНОЛОГИЧЕСКИЙ СТЕК</h2>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem;">
+            <div style="text-align: center;">
+                <div style="font-size: 3rem; color: var(--cyber-green); margin-bottom: 1rem;">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3 style="color: var(--text-primary);">AES-256</h3>
+                <p style="color: var(--text-muted);">Шифрование данных</p>
+            </div>
+            <div style="text-align: center;">
+                <div style="font-size: 3rem; color: var(--cyber-green); margin-bottom: 1rem;">
+                    <i class="fas fa-network-wired"></i>
+                </div>
+                <h3 style="color: var(--text-primary);">TOR Network</h3>
+                <p style="color: var(--text-muted);">Анонимная маршрутизация</p>
+            </div>
+            <div style="text-align: center;">
+                <div style="font-size: 3rem; color: var(--cyber-green); margin-bottom: 1rem;">
+                    <i class="fas fa-key"></i>
+                </div>
+                <h3 style="color: var(--text-primary);">PGP</h3>
+                <p style="color: var(--text-muted);">Цифровые подписи</p>
+            </div>
+            <div style="text-align: center;">
+                <div style="font-size: 3rem; color: var(--cyber-green); margin-bottom: 1rem;">
+                    <i class="fas fa-user-secret"></i>
+                </div>
+                <h3 style="color: var(--text-primary);">Zero-Knowledge</h3>
+                <p style="color: var(--text-muted);">Proof системы</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="system-section" style="margin-top: 4rem;">
+        <h2 style="color: var(--hacker-green); margin-bottom: 2rem;">ПРИНЦИПЫ РАБОТЫ</h2>
+
+        <div style="background: rgba(0, 34, 0, 0.5); padding: 2rem; border-left: 4px solid var(--hacker-green);">
+            <div style="margin-bottom: 1.5rem;">
+                <h3 style="color: var(--toxic-green); margin-bottom: 0.5rem;">Конфиденциальность</h3>
+                <p style="color: var(--text-secondary);">
+                    Все данные пользователей шифруются на стороне клиента. Мы не имеем доступа к вашей информации.
+                </p>
+            </div>
+            <div style="margin-bottom: 1.5rem;">
+                <h3 style="color: var(--toxic-green); margin-bottom: 0.5rem;">Анонимность</h3>
+                <p style="color: var(--text-secondary);">
+                    Многослойная система прокси и TOR интеграция обеспечивают полную анонимность соединения.
+                </p>
+            </div>
+            <div style="margin-bottom: 1.5rem;">
+                <h3 style="color: var(--toxic-green); margin-bottom: 0.5rem;">Безопасность</h3>
+                <p style="color: var(--text-secondary);">
+                    Регулярные аудиты безопасности, баг-баунти программы и постоянный мониторинг угроз.
+                </p>
+            </div>
+            <div>
+                <h3 style="color: var(--toxic-green); margin-bottom: 0.5rem;">Децентрализация</h3>
+                <p style="color: var(--text-secondary);">
+                    Распределенная архитектура хранения данных обеспечивает отказоустойчивость системы.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div style="text-align: center; margin-top: 4rem;">
+        <a href="{% url 'access' %}" class="btn" style="padding: 1rem 3rem;">
+            <span><i class="fas fa-user-plus"></i> ПРИСОЕДИНИТЬСЯ К СИСТЕМЕ</span>
+        </a>
+    </div>
+</section>
+{% endblock %}

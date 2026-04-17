@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}DARKNET ACADEMY - Система хакерских знаний{% endblock %}</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=JetBrains+Mono:wght@300;400;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    {% block extra_css %}{% endblock %}
+
+    <style>
+        .matrix-effect {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.05;
+        }
+
+        .cursor-trail {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0,255,0,0.3) 0%, transparent 70%);
+            transform: translate(-50%, -50%);
+            animation: trailFade 1s forwards;
+        }
+
+        @keyframes trailFade {
+            0% {
+                opacity: 0.8;
+                transform: translate(-50%, -50%) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0);
+            }
+        }
+        .cart-count {
+            background: var(--hacker-green);
+            color: var(--void-black);
+            border-radius: 50%;
+            padding: 2px 8px;
+            font-size: 0.8rem;
+            margin-left: 5px;
+            display: inline-block;
+            min-width: 24px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    {% csrf_token %}
+    <div class="scan-line"></div>
+    <div class="code-grid"></div>
+    <div class="matrix-effect"></div>
+
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="{% url 'home' %}" class="logo">
+                    DARKNET_ACADEMY
+                </a>
+                <div class="nav-links">
+                    <a href="{% url 'home' %}" class="nav-link {% if request.path == '/' %}active{% endif %}">ТЕРМИНАЛ</a>
+                    <a href="{% url 'archive' %}" class="nav-link {% if 'archive' in request.path %}active{% endif %}">АРХИВ</a>
+                    <a href="{% url 'system' %}" class="nav-link {% if 'system' in request.path %}active{% endif %}">СИСТЕМА</a>
+                    <a href="{% url 'contact' %}" class="nav-link {% if 'contact' in request.path %}active{% endif %}">СВЯЗЬ</a>
+                    <a href="{% url 'access' %}" class="nav-link {% if 'access' in request.path %}active{% endif %}">ДОСТУП</a>
+
+                    {% if user.is_authenticated %}
+                        <a href="{% url 'profile' %}" class="nav-link {% if 'profile' in request.path %}active{% endif %}">
+                            [{{ user.username|slice:":8"|upper }}]
+                        </a>
+
+                        <a href="{% url 'cart' %}" class="nav-link {% if 'cart' in request.path %}active{% endif %}" id="cart-link">
+                            <i class="fas fa-shopping-cart"></i> КОРЗИНА
+                            <span id="cart-count" class="cart-count">
+                                {% with cart=user.cart %}
+                                    {% if cart %}{{ cart.get_items_count }}{% else %}0{% endif %}
+                                {% endwith %}
+                            </span>
+                        </a>
+
+                        <a href="{% url 'logout_view' %}" class="btn-secondary">
+                            <span>ВЫХОД</span>
+                        </a>
+                    {% else %}
+                        <a href="{% url 'access' %}?tab=login" class="nav-link">ВХОД</a>
+                        <a href="{% url 'access' %}?tab=register" class="btn">
+                            <span>РЕГИСТРАЦИЯ</span>
+                        </a>
+                    {% endif %}
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            {% if messages %}
+                <div class="system-message">
+                    {% for message in messages %}
+                        <div>
+                            <i class="fas fa-terminal"></i> {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>СИСТЕМА</h3>
+                    <div class="footer-info">
+                        <p>DARKNET ACADEMY v2.0.1</p>
+                        <p>Защищенное соединение: AES-256</p>
+                        <p>Статус: Активен</p>
+                        <p>Последнее обновление: Сегодня</p>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3>НАВИГАЦИЯ</h3>
+                    <div class="footer-links">
+                        <a href="{% url 'home' %}">Терминал</a>
+                        <a href="{% url 'archive' %}">Архив знаний</a>
+                        <a href="{% url 'system' %}">Система</a>
+                        <a href="{% url 'contact' %}">Связь</a>
+                        <a href="{% url 'access' %}">Доступ</a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3>КОНТАКТЫ</h3>
+                    <div class="footer-links">
+                        <a href="#"><i class="fas fa-key"></i> PGP: 0xDE4D5Y5T3M</a>
+                        <a href="#"><i class="fab fa-telegram-plane"></i> Signal: доступен</a>
+                        <a href="#"><i class="fas fa-server"></i> TOR: darknetacad...onion</a>
+                        <a href="#"><i class="fas fa-shield-alt"></i> Протокол: E2E шифрование</a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3>ПРЕДУПРЕЖДЕНИЕ</h3>
+                    <div class="footer-info" style="color: var(--warning-red);">
+                        <p>Использование знаний на свой страх и риск</p>
+                        <p>Анонимность не гарантирована</p>
+                        <p>Все действия логируются</p>
+                        <p>Не нарушайте законы</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p>DARKNET ACADEMY | Шифрование | Безопасность | Знания | v2.0.1</p>
+                <p style="margin-top: 0.5rem; font-size: 0.8rem;">
+                    This system is monitored. All activities are logged.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/js/all.min.js"></script>
+    <script src="/static/js/system.js"></script>
+
+    <script>
+        function updateCartCount() {
+            {% if user.is_authenticated %}
+            fetch('{% url "cart_api" %}')
+                .then(response => response.json())
+                .then(data => {
+                    const cartCount = document.getElementById('cart-count');
+                    if (cartCount) {
+                        cartCount.textContent = data.items_count;
+                    }
+                });
+            {% endif %}
+
+        setInterval(updateCartCount, 30000);
+
+        document.addEventListener('cartUpdated', updateCartCount);
+
+
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DARKNET ACADEMY SYSTEM INITIALIZED');
+            console.log('SECURE CONNECTION: ESTABLISHED');
+            console.log('ENCRYPTION: AES-256 ACTIVE');
+            console.log('WELCOME TO THE DARKNET');
+
+            let lastX = 0;
+            let lastY = 0;
+
+            document.addEventListener('mousemove', function(e) {
+                const now = Date.now();
+
+                if (now - lastX < 50 && now - lastY < 50) return;
+
+                lastX = now;
+                lastY = now;
+
+                const trail = document.createElement('div');
+                trail.className = 'cursor-trail';
+                trail.style.left = e.pageX + 'px';
+                trail.style.top = e.pageY + 'px';
+
+                document.body.appendChild(trail);
+
+                setTimeout(() => {
+                    trail.remove();
+                }, 1000);
+            });
+        });
+    </script>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

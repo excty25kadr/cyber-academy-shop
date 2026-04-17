@@ -1,0 +1,171 @@
+{% extends 'base.html' %}
+{% block title %}Оформление заказа - DARKNET ACADEMY{% endblock %}
+
+{% block content %}
+<section class="section">
+    <h1 class="section-title">ОФОРМЛЕНИЕ ЗАКАЗА</h1>
+
+    <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem;">
+        <div style="background: rgba(0, 17, 0, 0.7); border: 1px solid var(--cyber-green); padding: 2rem;">
+            <div class="terminal-line" style="margin-bottom: 2rem;">
+                > CHECKOUT_PROTOCOL --init
+            </div>
+
+            <form method="post" action="{% url 'process_payment' %}">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label class="form-label">СПОСОБ ОПЛАТЫ</label>
+                    <select class="form-control" name="payment_method" id="payment_method" required onchange="togglePaymentForm()">
+                        <option value="">Выберите способ оплаты</option>
+                        <option value="CARD">Банковская карта</option>
+                        <option value="CRYPTO">Криптовалюта (BTC/ETH)</option>
+                        <option value="QIWI">Qiwi</option>
+                        <option value="YUMONEY">ЮMoney</option>
+                    </select>
+                </div>
+
+                <div style="margin-top: 2rem;">
+                    <h3 style="color: var(--hacker-green); margin-bottom: 1rem;">СОСТАВ ЗАКАЗА</h3>
+
+                    {% if items %}
+                        <div style="background: rgba(0, 34, 0, 0.5); padding: 1rem; margin-bottom: 1rem;">
+                            {% for item in items %}
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border-hack);">
+                                <div>
+                                    <div style="color: var(--text-primary); font-weight: bold;">{{ item.course.title }}</div>
+                                    <div style="color: var(--text-secondary); font-size: 0.9rem;">{{ item.course.price }} ₽ × {{ item.quantity }}</div>
+                                </div>
+                                <div style="color: var(--hacker-green); font-weight: bold;">{{ item.course.price|floatformat:0 }} ₽</div>
+                            </div>
+                            {% endfor %}
+
+                            <div style="display: flex; justify-content: space-between; margin-top: 1rem; padding-top: 1rem; border-top: 2px solid var(--cyber-green);">
+                                <span style="color: var(--hacker-green); font-weight: bold;">ИТОГО К ОПЛАТЕ:</span>
+                                <span style="color: var(--hacker-green); font-size: 1.5rem; font-weight: bold;">{{ total }} ₽</span>
+                            </div>
+                        </div>
+                    {% else %}
+                        <div style="background: rgba(255, 0, 0, 0.1); padding: 2rem; text-align: center; border: 1px solid var(--warning-red);">
+                            <p style="color: var(--warning-red);">Корзина пуста</p>
+                            <a href="{% url 'archive' %}" class="btn-secondary" style="margin-top: 1rem;">
+                                <span>ПЕРЕЙТИ В АРХИВ</span>
+                            </a>
+                        </div>
+                    {% endif %}
+                </div>
+
+               <div id="card-payment-form" style="display: none; margin-top: 2rem; padding: 2rem; background: rgba(0, 34, 0, 0.3); border: 1px solid var(--cyber-green);">
+                    <h3 style="color: var(--hacker-green); margin-bottom: 1.5rem;">ДАННЫЕ БАНКОВСКОЙ КАРТЫ</h3>
+
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="display: block; margin-bottom: 0.5rem; color: var(--text-secondary);">НОМЕР КАРТЫ</label>
+                        <input type="text"
+                               name="card_number"
+                               id="card_number"
+                               placeholder="1234 5678 9012 3456"
+                               maxlength="19"
+                               style="width: 100%; padding: 0.8rem; background: var(--dark-moss); border: 1px solid var(--cyber-green); color: var(--text-primary); font-family: monospace; font-size: 1.1rem;"
+                               oninput="formatCardNumber(this)">
+                        <div style="color: var(--text-muted); font-size: 0.8rem; margin-top: 0.3rem;">16 цифр, без пробелов</div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
+                        <div>
+                            <label style="display: block; margin-bottom: 0.5rem; color: var(--text-secondary);">СРОК ДЕЙСТВИЯ</label>
+                            <input type="text"
+                                   name="expiry"
+                                   id="expiry"
+                                   placeholder="ММ/ГГ"
+                                   maxlength="5"
+                                   style="width: 100%; padding: 0.8rem; background: var(--dark-moss); border: 1px solid var(--cyber-green); color: var(--text-primary); font-family: monospace; font-size: 1.1rem; text-align: center;"
+                                   oninput="formatExpiry(this)">
+                            <div style="color: var(--text-muted); font-size: 0.8rem; margin-top: 0.3rem;">ММ/ГГ</div>
+                        </div>
+
+                        <div>
+                            <label style="display: block; margin-bottom: 0.5rem; color: var(--text-secondary);">CVC</label>
+                            <input type="text"
+                                   name="cvc"
+                                   id="cvc"
+                                   placeholder="123"
+                                   maxlength="3"
+                                   style="width: 100%; padding: 0.8rem; background: var(--dark-moss); border: 1px solid var(--cyber-green); color: var(--text-primary); font-family: monospace; font-size: 1.1rem; text-align: center;">
+                            <div style="color: var(--text-muted); font-size: 0.8rem; margin-top: 0.3rem;">3 цифры</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 2rem;">
+                    <button type="submit" class="btn" style="width: 100%;">
+                        <span><i class="fas fa-lock"></i> ПОДТВЕРДИТЬ ЗАКАЗ</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div>
+            <div style="background: rgba(0, 17, 0, 0.7); border: 1px solid var(--cyber-green); padding: 2rem; position: sticky; top: 100px;">
+                <h3 style="color: var(--hacker-green); margin-bottom: 1rem;">БЕЗОПАСНОСТЬ</h3>
+
+                <div style="margin-bottom: 1.5rem;">
+                    <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                        <span style="color: var(--toxic-green);">✓</span>
+                        <span style="color: var(--text-secondary);">Шифрование данных</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                        <span style="color: var(--toxic-green);">✓</span>
+                        <span style="color: var(--text-secondary);">Безопасная оплата</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                        <span style="color: var(--toxic-green);">✓</span>
+                        <span style="color: var(--text-secondary);">Защита персональных данных</span>
+                    </div>
+                </div>
+
+                <div style="padding: 1rem; background: rgba(0, 34, 0, 0.5); border: 1px solid var(--border-hack); margin-bottom: 2rem;">
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">
+                        После подтверждения заказа вы будете перенаправлены на защищенную страницу оплаты.
+                        Все транзакции проходят через зашифрованный канал.
+                    </p>
+                </div>
+
+                <a href="{% url 'cart' %}" class="btn-secondary" style="width: 100%;">
+                    <span><i class="fas fa-arrow-left"></i> ВЕРНУТЬСЯ В КОРЗИНУ</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+function togglePaymentForm() {
+    const method = document.getElementById('payment_method').value;
+    const cardForm = document.getElementById('card-payment-form');
+    cardForm.style.display = method === 'CARD' ? 'block' : 'none';
+}
+
+function formatCardNumber(input) {
+    let value = input.value.replace(/\s/g, '').replace(/[^0-9]/g, '');
+    let formatted = '';
+    for (let i = 0; i < value.length; i++) {
+        if (i > 0 && i % 4 === 0) formatted += ' ';
+        formatted += value[i];
+    }
+    input.value = formatted;
+}
+
+function formatExpiry(input) {
+    let value = input.value.replace(/\D/g, '');
+    if (value.length >= 2) {
+        input.value = value.substring(0, 2) + '/' + value.substring(2, 4);
+    } else {
+        input.value = value;
+    }
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    togglePaymentForm();
+});
+</script>
+{% endblock %}

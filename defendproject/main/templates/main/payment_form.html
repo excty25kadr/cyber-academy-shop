@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% block title %}Оплата картой - DARKNET ACADEMY{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div style="max-width: 600px; margin: 0 auto;">
+        <div style="background: rgba(0, 17, 0, 0.7); border: 1px solid var(--cyber-green); padding: 2rem;">
+            <div class="terminal-line" style="margin-bottom: 2rem;">
+                > CARD_PAYMENT_PROTOCOL --init
+            </div>
+            
+            <h2 style="color: var(--hacker-green); margin-bottom: 1.5rem;">ВВЕДИТЕ ДАННЫЕ КАРТЫ</h2>
+            
+            <div style="margin-bottom: 2rem; padding: 1rem; background: rgba(0, 34, 0, 0.5); border: 1px solid var(--cyber-green);">
+                <p style="color: var(--text-secondary);">Сумма к оплате: <span style="color: var(--hacker-green); font-size: 1.5rem; font-weight: bold;">{{ total_price }} ₽</span></p>
+            </div>
+            
+            <form method="post" action="{% url 'process_card_payment' %}">
+                {% csrf_token %}
+                
+                <div class="form-group">
+                    <label class="form-label">НОМЕР КАРТЫ</label>
+                    <input type="text" class="form-control" name="card_number" id="card_number" 
+                           placeholder="1234 5678 9012 3456" maxlength="19" required oninput="formatCardNumber(this)">
+                    <div class="form-help">16 цифр, без пробелов</div>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="form-group">
+                        <label class="form-label">СРОК ДЕЙСТВИЯ</label>
+                        <input type="text" class="form-control" name="expiry" id="expiry" 
+                               placeholder="ММ/ГГ" maxlength="5" required oninput="formatExpiry(this)">
+                        <div class="form-help">ММ/ГГ</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">CVC</label>
+                        <input type="text" class="form-control" name="cvc" id="cvc" 
+                               placeholder="123" maxlength="3" required>
+                        <div class="form-help">3 цифры</div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 2rem; display: flex; gap: 1rem;">
+                    <button type="submit" class="btn" style="flex: 2;">
+                        <span><i class="fas fa-lock"></i> ОПЛАТИТЬ {{ total_price }} ₽</span>
+                    </button>
+                    <a href="{% url 'checkout' %}" class="btn-secondary" style="flex: 1;">
+                        <span>НАЗАД</span>
+                    </a>
+                </div>
+            </form>
+            
+            <div style="margin-top: 2rem; padding: 1rem; background: rgba(0, 34, 0, 0.3); border: 1px solid var(--border-hack);">
+                <p style="color: var(--text-muted); font-size: 0.9rem; text-align: center;">
+                    Это тестовая оплата. Никакие реальные средства не списываются.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+function formatCardNumber(input) {
+    let value = input.value.replace(/\s/g, '').replace(/[^0-9]/g, '');
+    let formatted = '';
+    for (let i = 0; i < value.length; i++) {
+        if (i > 0 && i % 4 === 0) {
+            formatted += ' ';
+        }
+        formatted += value[i];
+    }
+    input.value = formatted;
+}
+
+function formatExpiry(input) {
+    let value = input.value.replace(/\D/g, '');
+    if (value.length >= 2) {
+        input.value = value.substring(0, 2) + '/' + value.substring(2, 4);
+    } else {
+        input.value = value;
+    }
+}
+</script>
+{% endblock %}

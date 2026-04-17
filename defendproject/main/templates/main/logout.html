@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}Выход из системы - DARKNET ACADEMY{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="terminal-container" style="text-align: center;">
+        <div class="terminal-line" style="margin-bottom: 2rem;">
+            > SESSION_TERMINATION --confirm
+        </div>
+        
+        <h2 style="color: var(--hacker-green); margin-bottom: 2rem;">ПОДТВЕРЖДЕНИЕ ВЫХОДА</h2>
+        
+        <p style="color: var(--text-secondary); margin-bottom: 3rem; max-width: 600px; margin-left: auto; margin-right: auto;">
+            Вы уверены, что хотите выйти из системы? Все несохраненные данные будут потеряны.
+        </p>
+        
+        <div style="display: flex; gap: 2rem; justify-content: center;">
+            <form method="post" action="{% url 'logout_view' %}">
+                {% csrf_token %}
+                <button type="submit" class="btn" style="padding: 1rem 3rem;">
+                    <span><i class="fas fa-sign-out-alt"></i> ПОДТВЕРДИТЬ ВЫХОД</span>
+                </button>
+            </form>
+            
+            <a href="{% url 'profile' %}" class="btn-secondary" style="padding: 1rem 3rem;">
+                <span><i class="fas fa-times"></i> ОТМЕНА</span>
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}
